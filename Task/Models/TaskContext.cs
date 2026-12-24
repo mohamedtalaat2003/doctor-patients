@@ -29,15 +29,14 @@ public partial class TaskContext : DbContext
     {
         modelBuilder.Entity<Doctor>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__DOCTOR__3214EC279E43AEE7");
+            entity.HasKey(e => e.Id).HasName("PK__DOCTOR__3214EC272DD5C67B");
 
             entity.ToTable("DOCTOR");
 
             entity.HasIndex(e => e.Email, "UQ_DOCTOR_Email").IsUnique();
 
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("ID");
+            entity.Property(e => e.Id).HasColumnName("ID");
+            entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getutcdate())");
             entity.Property(e => e.Email)
                 .HasMaxLength(256)
                 .IsUnicode(false);
@@ -51,13 +50,11 @@ public partial class TaskContext : DbContext
 
         modelBuilder.Entity<Patient>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Patient__3214EC274BD1F02E");
+            entity.HasKey(e => e.Id).HasName("PK__Patient__3214EC27A6F36090");
 
             entity.ToTable("Patient");
 
-            entity.Property(e => e.Id)
-                .ValueGeneratedNever()
-                .HasColumnName("ID");
+            entity.Property(e => e.Id).HasColumnName("ID");
             entity.Property(e => e.Description).IsUnicode(false);
             entity.Property(e => e.DoctorId).HasColumnName("DoctorID");
             entity.Property(e => e.ImagesUrl)
@@ -72,12 +69,13 @@ public partial class TaskContext : DbContext
 
             entity.HasOne(d => d.Doctor).WithMany(p => p.Patients)
                 .HasForeignKey(d => d.DoctorId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_DOCTOR_DOCTORID");
         });
 
         modelBuilder.Entity<RefreshToken>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__RefreshT__3214EC27C95226F5");
+            entity.HasKey(e => e.Id).HasName("PK__RefreshT__3214EC27F7A30463");
 
             entity.ToTable("RefreshToken");
 
@@ -85,13 +83,14 @@ public partial class TaskContext : DbContext
                 .HasDefaultValueSql("(newid())")
                 .HasColumnName("ID");
             entity.Property(e => e.CreatedtUtc).HasDefaultValueSql("(getutcdate())");
-            entity.Property(e => e.ReplacedByTokenId).HasDefaultValueSql("(newid())");
             entity.Property(e => e.TokenHash)
                 .HasMaxLength(516)
                 .IsUnicode(false);
-            entity.Property(e => e.UserId)
-                .HasMaxLength(28)
-                .IsUnicode(false);
+
+            entity.HasOne(d => d.User).WithMany(p => p.RefreshTokens)
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_RefreshToken_DOCTOR");
         });
 
         OnModelCreatingPartial(modelBuilder);

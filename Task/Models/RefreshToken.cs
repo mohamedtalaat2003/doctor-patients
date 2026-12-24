@@ -9,13 +9,15 @@ public partial class RefreshToken
 
     public string? TokenHash { get; set; }
 
-    public DateOnly? CreatedtUtc { get; set; }
+    public DateTime? CreatedtUtc { get; set; }
 
-    public DateOnly? ExpiresAtUtc { get; set; }
+    public DateTime? ExpiresAtUtc { get; set; }
 
-    public DateOnly? RevocedAtUtc { get; set; }
+    public DateTime? RevocedAtUtc { get; set; }
 
-    public string? UserId { get; set; }
+    public int UserId { get; set; }
 
     public Guid? ReplacedByTokenId { get; set; }
+
+    public virtual Doctor User { get; set; } = null!;
 }
