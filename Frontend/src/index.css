@@ -15,6 +15,7 @@
   --border: #dce3ef;
   --input-border: #8f9ab3;
   --error: #b42318;
+  --success: #0a6640;
   --radius: 8px;
   --font-text: 'Atkinson Hyperlegible Next Variable', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
   --font-brand: 'Outfit Variable', var(--font-text);
@@ -73,6 +74,19 @@ p {
   padding: 48px 24px;
 }
 
+a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+.page-form {
+  max-width: 488px;
+}
+
 .card {
   display: grid;
   gap: 16px;
@@ -126,4 +140,18 @@ p {
 
 .error {
   color: var(--error);
+}
+
+.success {
+  color: var(--success);
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
