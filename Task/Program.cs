@@ -20,6 +20,10 @@ builder.Services
     .AddIdentityCore<Doctor>(options =>
     {
         options.Password.RequiredLength = 8;
+        options.Password.RequireUppercase = false;
+        options.Password.RequireLowercase = false;
+        options.Password.RequireDigit = false;
+        options.Password.RequireNonAlphanumeric = false;
         options.User.RequireUniqueEmail = true;
     })
     .AddEntityFrameworkStores<TaskContext>();

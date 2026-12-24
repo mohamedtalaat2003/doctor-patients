@@ -10,8 +10,7 @@ namespace Task.DTOs
 
         [Required(ErrorMessage = "Password is required.")]
         [DataType(DataType.Password)]
-        [RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$",
-                ErrorMessage = "Password must be at least 8 characters and include an uppercase letter, lowercase letter, number, and special character.")]
+        [MinLength(8, ErrorMessage = "Password must be at least 8 characters.")]
         public string? Password { get; set; }
     }
 }
