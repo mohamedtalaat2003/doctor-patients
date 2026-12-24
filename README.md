@@ -48,29 +48,7 @@ Create a database named `Task`, then run the scripts in the `Database` folder in
 6. `Add Address To Patient.sql`
 7. `Use NVARCHAR For Arabic Text.sql`
 
-### 2. API
-
-Create a file named `.env` in the `Task` folder with your own values. Git ignores this file, so the secrets stay on your computer:
-
-```
-JWT__Key=a long random text, at least 32 characters
-Cloudinary__CloudName=your cloud name
-Cloudinary__ApiKey=your api key
-Cloudinary__ApiSecret=your api secret
-```
-
-The Cloudinary values are in your Cloudinary dashboard. The SQL Server connection is `ConnectionStrings:TaskDB` in `Task/appsettings.json`.
-
-Then run the API:
-
-```
-cd Task
-dotnet run --launch-profile https
-```
-
-Open Swagger at `https://localhost:7270/swagger`.
-
-### 3. Front end
+### 2. Front end
 
 Set the API address in `Frontend/.env.development`:
 
