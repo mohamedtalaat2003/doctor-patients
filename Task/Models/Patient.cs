@@ -17,5 +17,7 @@ public partial class Patient
 
     public int DoctorId { get; set; }
 
+    public string? Address { get; set; }
+
     public virtual Doctor Doctor { get; set; } = null!;
 }

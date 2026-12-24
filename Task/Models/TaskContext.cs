@@ -61,6 +61,7 @@ public partial class TaskContext : DbContext
             entity.ToTable("Patient");
 
             entity.Property(e => e.Id).HasColumnName("ID");
+            entity.Property(e => e.Address).HasMaxLength(256);
             entity.Property(e => e.Description).IsUnicode(false);
             entity.Property(e => e.DoctorId).HasColumnName("DoctorID");
             entity.Property(e => e.ImagesUrl)
