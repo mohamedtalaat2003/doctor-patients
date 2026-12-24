@@ -50,13 +50,16 @@ Create a database named `Task`, then run the scripts in the `Database` folder in
 
 ### 2. API
 
-Set your own values for these settings in `Task/appsettings.json`:
+Create a file named `.env` in the `Task` folder with your own values. Git ignores this file, so the secrets stay on your computer:
 
-| Setting | Value |
-|---|---|
-| `ConnectionStrings:TaskDB` | Your SQL Server connection |
-| `JWT:Key` | A long random text, at least 32 characters |
-| `Cloudinary:CloudName`, `ApiKey`, `ApiSecret` | From your Cloudinary dashboard |
+```
+JWT__Key=a long random text, at least 32 characters
+Cloudinary__CloudName=your cloud name
+Cloudinary__ApiKey=your api key
+Cloudinary__ApiSecret=your api secret
+```
+
+The Cloudinary values are in your Cloudinary dashboard. The SQL Server connection is `ConnectionStrings:TaskDB` in `Task/appsettings.json`.
 
 Then run the API:
 
