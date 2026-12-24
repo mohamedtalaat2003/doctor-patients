@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { getPatients } from '../api.js'
 import { isLoggedIn } from '../auth.js'
 
@@ -59,7 +59,12 @@ function PatientsPage() {
 
   return (
     <main className="page">
-      <h1>Your patients</h1>
+      <div className="page-title">
+        <h1>Your patients</h1>
+        <Link className="button" to="/patients/new">
+          Add patient
+        </Link>
+      </div>
 
       {isLoading && <p>Loading...</p>}
 

@@ -75,3 +75,7 @@ export async function logoutDoctor() {
 export function getPatients() {
   return authorizedRequest('/api/patient')
 }
+
+export function addPatient(patient) {
+  return authorizedRequest('/api/patient', { method: 'POST', body: patient })
+}

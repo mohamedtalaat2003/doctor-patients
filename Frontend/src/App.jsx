@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { logoutDoctor } from './api.js'
 import { isLoggedIn } from './auth.js'
+import AddPatientPage from './pages/AddPatientPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import PatientsPage from './pages/PatientsPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
@@ -18,7 +19,7 @@ function App() {
     <>
       <header className="header">
         <span className="brand">Task</span>
-        {pathname === '/patients' && isLoggedIn() && (
+        {pathname.startsWith('/patients') && isLoggedIn() && (
           <button className="button button-light" type="button" onClick={handleLogout}>
             Log out
           </button>
@@ -29,6 +30,7 @@ function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/patients" element={<PatientsPage />} />
+        <Route path="/patients/new" element={<AddPatientPage />} />
         <Route path="*" element={<Navigate to="/patients" replace />} />
       </Routes>
     </>

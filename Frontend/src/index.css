@@ -111,7 +111,8 @@ a:hover {
   font-weight: 700;
 }
 
-.field input {
+.field input,
+.field textarea {
   width: 100%;
   padding: 10px 12px;
   border: 1.5px solid var(--input-border);
@@ -137,7 +138,8 @@ a:hover {
 }
 
 .button:focus-visible,
-.field input:focus-visible {
+.field input:focus-visible,
+.field textarea:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--primary) 50%, transparent);
   outline-offset: 1px;
 }
@@ -204,4 +206,22 @@ a:hover {
   gap: 4px;
   padding: 16px;
   overflow-wrap: anywhere;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+a.button,
+a.button:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
