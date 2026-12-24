@@ -28,6 +28,7 @@ public partial class TaskContext : DbContext
             entity.HasIndex(e => e.Email, "UQ_DOCTOR_Email").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("ID");
+            entity.Property(e => e.ConcurrencyStamp).IsUnicode(false);
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getutcdate())");
             entity.Property(e => e.Email)
                 .HasMaxLength(256)
@@ -35,8 +36,21 @@ public partial class TaskContext : DbContext
             entity.Property(e => e.Name)
                 .HasMaxLength(256)
                 .IsUnicode(false);
-            entity.Property(e => e.Password)
+            entity.Property(e => e.NormalizedEmail)
+                .HasMaxLength(256)
+                .IsUnicode(false);
+            entity.Property(e => e.NormalizedUserName)
+                .HasMaxLength(256)
+                .IsUnicode(false);
+            entity.Property(e => e.PasswordHash)
                 .HasMaxLength(516)
+                .IsUnicode(false);
+            entity.Property(e => e.PhoneNumber)
+                .HasMaxLength(256)
+                .IsUnicode(false);
+            entity.Property(e => e.SecurityStamp).IsUnicode(false);
+            entity.Property(e => e.UserName)
+                .HasMaxLength(256)
                 .IsUnicode(false);
         });
 

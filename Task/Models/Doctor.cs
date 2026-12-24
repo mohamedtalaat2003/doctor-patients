@@ -1,17 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Identity;
 
 namespace Task.Models;
 
-public partial class Doctor
+public partial class Doctor : IdentityUser<int>
 {
-    public int Id { get; set; }
-
     public string Name { get; set; } = null!;
-
-    public string Email { get; set; } = null!;
-
-    public string Password { get; set; } = null!;
 
     public DateOnly? CreatedAt { get; set; }
 
