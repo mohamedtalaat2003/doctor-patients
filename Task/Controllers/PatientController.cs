@@ -44,5 +44,22 @@ namespace Task.Controllers
 
             return Ok(response);
         }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdatePatient(int id, [FromForm] RequestPatientDto model)
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var doctorId))
+                return Unauthorized();
+
+            if (model.Image is not null && !_imageService.IsValidImage(model.Image))
+                return BadRequest(new { message = "Only jpg, jpeg, png, gif and webp images are allowed." });
+
+            var response = await _patientService.UpdatePatient(doctorId, id, model);
+
+            if (response is null)
+                return NotFound(new { message = "Patient not found" });
+
+            return Ok(response);
+        }
     }
 }
