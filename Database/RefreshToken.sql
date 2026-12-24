@@ -1,10 +1,13 @@
+-- Run after "Create Doctor.sql"
 CREATE TABLE RefreshToken
 (
     ID UNIQUEIDENTIFIER PRIMARY KEY DEFAULT NEWID(),
     TokenHash VARCHAR(516),
-    CreatedtUtc DATE DEFAULT GETUTCDATE(),
-    ExpiresAtUtc DATE,
-    RevocedAtUtc DATE,
-    UserId VARCHAR(28),
-    ReplacedByTokenId UNIQUEIDENTIFIER DEFAULT NEWID(),
+    CreatedtUtc DATETIME2 DEFAULT GETUTCDATE(),
+    ExpiresAtUtc DATETIME2,
+    RevocedAtUtc DATETIME2,
+    UserId INT NOT NULL,
+    ReplacedByTokenId UNIQUEIDENTIFIER,
+
+    CONSTRAINT FK_RefreshToken_DOCTOR FOREIGN KEY (UserId) REFERENCES DOCTOR(ID)
 );

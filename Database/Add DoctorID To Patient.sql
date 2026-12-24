@@ -1,0 +1,4 @@
+-- Run after "Create Doctor.sql" and "Create Patient.sql"
+ALTER TABLE Patient
+ADD DoctorID INT NOT NULL
+	CONSTRAINT FK_DOCTOR_DOCTORID FOREIGN KEY REFERENCES DOCTOR(ID);
