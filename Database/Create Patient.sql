@@ -1,0 +1,8 @@
+CREATE Patient TABLE 
+(
+	ID			INT PRIMARY KEY,
+	Name		VARCHAR(256),
+	Phone		VARCHAR(256),
+	Description VARCHAR(MAX),
+	ImagesUrl	VARCHAR(256)
+);

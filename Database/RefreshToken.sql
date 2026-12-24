@@ -1,0 +1,10 @@
+CREATE TABLE RefreshToken
+(
+    ID UNIQUEIDENTIFIER PRIMARY KEY DEFAULT NEWID(),
+    TokenHash VARCHAR(516),
+    CreatedtUtc DATE DEFAULT GETUTCDATE(),
+    ExpiresAtUtc DATE,
+    RevocedAtUtc DATE,
+    UserId VARCHAR(28),
+    ReplacedByTokenId UNIQUEIDENTIFIER DEFAULT NEWID(),
+);
