@@ -1,5 +1,7 @@
+using Microsoft.EntityFrameworkCore;
 using Task.Implementations;
 using Task.Interfaces;
+using Task.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +10,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddDbContext<TaskContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("TaskDB")));
 
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IRegisterService, RegisterService>();
