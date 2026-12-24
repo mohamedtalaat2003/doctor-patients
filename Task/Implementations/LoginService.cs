@@ -88,5 +88,21 @@ namespace Task.Implementations
                 RefreshToken = refreshToken
             };
         }
+
+        public async Task<bool> Logout(RequestRefreshTokenDto requestRefreshTokenDto)
+        {
+            var tokenHash = _tokenService.HashToken(requestRefreshTokenDto.RefreshToken!);
+
+            var savedToken = await _db.RefreshTokens
+                .SingleOrDefaultAsync(t => t.TokenHash == tokenHash && t.RevocedAtUtc == null);
+
+            if (savedToken is null)
+                return false;
+
+            savedToken.RevocedAtUtc = DateTime.UtcNow;
+            await _db.SaveChangesAsync();
+
+            return true;
+        }
     }
 }

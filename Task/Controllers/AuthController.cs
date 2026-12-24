@@ -55,5 +55,16 @@ namespace Task.Controllers
 
             return Ok(response);
         }
+
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout([FromBody] RequestRefreshTokenDto model)
+        {
+            var isLoggedOut = await _loginService.Logout(model);
+
+            if (!isLoggedOut)
+                return Unauthorized(new { message = "Invalid refresh token" });
+
+            return Ok(new { message = "Logged out" });
+        }
     }
 }

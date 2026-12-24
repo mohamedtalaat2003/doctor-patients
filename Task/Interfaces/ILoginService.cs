@@ -6,5 +6,6 @@ namespace Task.Interfaces
     {
         Task<ResposeLoginDto?> Login(RequestLoginDto requestLoginDto);
         Task<ResposeLoginDto?> Refresh(RequestRefreshTokenDto requestRefreshTokenDto);
+        Task<bool> Logout(RequestRefreshTokenDto requestRefreshTokenDto);
     }
 }
