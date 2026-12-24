@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Task.DTOs;
 using Task.Interfaces;
 using Task.Models;
@@ -38,12 +39,30 @@ namespace Task.Implementations
             return new ResponsePatientDto
             {
                 Id = patient.Id,
+                DoctorId = patient.DoctorId,
                 Name = patient.Name,
                 Phone = patient.Phone,
                 Address = patient.Address,
                 Description = patient.Description,
                 ImagesUrl = patient.ImagesUrl
             };
+        }
+
+        public async Task<List<ResponsePatientDto>> GetPatients(int doctorId)
+        {
+            return await _db.Patients
+                .Where(p => p.DoctorId == doctorId)
+                .Select(p => new ResponsePatientDto
+                {
+                    Id = p.Id,
+                    DoctorId = p.DoctorId,
+                    Name = p.Name,
+                    Phone = p.Phone,
+                    Address = p.Address,
+                    Description = p.Description,
+                    ImagesUrl = p.ImagesUrl
+                })
+                .ToListAsync();
         }
     }
 }

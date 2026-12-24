@@ -33,5 +33,16 @@ namespace Task.Controllers
 
             return Ok(response);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetPatients()
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var doctorId))
+                return Unauthorized();
+
+            var response = await _patientService.GetPatients(doctorId);
+
+            return Ok(response);
+        }
     }
 }
