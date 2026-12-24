@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Task.DTOs;
 using Task.Interfaces;
 using Task.Models;
@@ -41,6 +42,44 @@ namespace Task.Implementations
                 TokenHash = refreshTokenDto.TokenHash,
                 ExpiresAtUtc = refreshTokenDto.ExpiresAtUtc
             });
+            await _db.SaveChangesAsync();
+
+            return new ResposeLoginDto
+            {
+                Token = accessToken,
+                RefreshToken = refreshToken
+            };
+        }
+
+        public async Task<ResposeLoginDto?> Refresh(RequestRefreshTokenDto requestRefreshTokenDto)
+        {
+            var tokenHash = _tokenService.HashToken(requestRefreshTokenDto.RefreshToken!);
+
+            var oldToken = await _db.RefreshTokens
+                .Include(t => t.User)
+                .SingleOrDefaultAsync(t => t.TokenHash == tokenHash &&
+                    t.RevocedAtUtc == null &&
+                    t.ExpiresAtUtc > DateTime.UtcNow);
+
+            if (oldToken is null)
+                return null;
+
+            var accessToken = _tokenService.CreateAccessToken(oldToken.User);
+            var refreshToken = _tokenService.CreateRefreshToken();
+            var refreshTokenDto = _tokenService.CreateRefreshToken(oldToken.User, refreshToken);
+
+            var newToken = new RefreshToken
+            {
+                Id = Guid.NewGuid(),
+                UserId = refreshTokenDto.UserId,
+                TokenHash = refreshTokenDto.TokenHash,
+                ExpiresAtUtc = refreshTokenDto.ExpiresAtUtc
+            };
+
+            oldToken.RevocedAtUtc = DateTime.UtcNow;
+            oldToken.ReplacedByTokenId = newToken.Id;
+
+            _db.RefreshTokens.Add(newToken);
             await _db.SaveChangesAsync();
 
             return new ResposeLoginDto

@@ -44,5 +44,16 @@ namespace Task.Controllers
 
             return Ok(response);
         }
+
+        [HttpPost("refresh-token")]
+        public async Task<IActionResult> RefreshToken([FromBody] RequestRefreshTokenDto model)
+        {
+            var response = await _loginService.Refresh(model);
+
+            if (response is null)
+                return Unauthorized(new { message = "Invalid refresh token" });
+
+            return Ok(response);
+        }
     }
 }
