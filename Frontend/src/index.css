@@ -182,6 +182,8 @@ a:hover {
 }
 
 .patient {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -224,4 +226,20 @@ a.button:hover {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+a.button-light,
+a.button-light:hover {
+  color: var(--primary);
+}
+
+.button-danger {
+  color: var(--error);
+}
+
+.patient-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding: 0 16px 16px;
 }

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { getPatients } from '../api.js'
+import { deletePatient, getPatients } from '../api.js'
 import { isLoggedIn } from '../auth.js'
 
-function PatientCard({ patient }) {
+function PatientCard({ patient, onDelete }) {
   const [isPhotoBroken, setIsPhotoBroken] = useState(false)
   const hasPhoto = patient.imagesUrl && !isPhotoBroken
 
@@ -20,6 +20,15 @@ function PatientCard({ patient }) {
         <p>{patient.phone}</p>
         {patient.address && <p>{patient.address}</p>}
         {patient.description && <p>{patient.description}</p>}
+      </div>
+
+      <div className="patient-actions">
+        <Link className="button button-light" to={`/patients/${patient.id}/edit`} aria-label={`Edit ${patient.name}`}>
+          Edit
+        </Link>
+        <button className="button button-light button-danger" type="button" aria-label={`Delete ${patient.name}`} onClick={() => onDelete(patient)}>
+          Delete
+        </button>
       </div>
     </li>
   )
@@ -57,6 +66,20 @@ function PatientsPage() {
     }
   }, [navigate])
 
+  async function handleDelete(patient) {
+    if (!window.confirm(`Are you sure you want to delete ${patient.name}?`)) return
+
+    const result = await deletePatient(patient.id)
+
+    if (!isLoggedIn()) {
+      navigate('/login', { replace: true })
+      return
+    }
+
+    setErrors(result.errors)
+    if (result.succeeded) setPatients((current) => current.filter((item) => item.id !== patient.id))
+  }
+
   return (
     <main className="page">
       <div className="page-title">
@@ -78,7 +101,7 @@ function PatientsPage() {
 
       <ul className="patients">
         {patients.map((patient) => (
-          <PatientCard key={patient.id} patient={patient} />
+          <PatientCard key={patient.id} patient={patient} onDelete={handleDelete} />
         ))}
       </ul>
     </main>

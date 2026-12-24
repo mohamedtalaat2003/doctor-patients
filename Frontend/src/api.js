@@ -79,3 +79,11 @@ export function getPatients() {
 export function addPatient(patient) {
   return authorizedRequest('/api/patient', { method: 'POST', body: patient })
 }
+
+export function updatePatient(id, patient) {
+  return authorizedRequest(`/api/patient/${id}`, { method: 'PUT', body: patient })
+}
+
+export function deletePatient(id) {
+  return authorizedRequest(`/api/patient/${id}`, { method: 'DELETE' })
+}
