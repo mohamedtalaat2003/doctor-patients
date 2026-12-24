@@ -6,19 +6,27 @@ function getErrors(body) {
   return [body?.message ?? 'Something went wrong. Please try again.']
 }
 
-export async function registerDoctor(doctor) {
+async function post(path, data) {
   try {
-    const response = await fetch(`${API_URL}/api/auth/register`, {
+    const response = await fetch(`${API_URL}${path}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(doctor),
+      body: JSON.stringify(data),
     })
-
-    if (response.ok) return { succeeded: true, errors: [] }
-
     const body = await response.json().catch(() => null)
-    return { succeeded: false, errors: getErrors(body) }
+
+    if (!response.ok) return { succeeded: false, errors: getErrors(body) }
+
+    return { succeeded: true, errors: [], body }
   } catch {
     return { succeeded: false, errors: ['Cannot reach the server. Please try again.'] }
   }
+}
+
+export function registerDoctor(doctor) {
+  return post('/api/auth/register', doctor)
+}
+
+export function loginDoctor(credentials) {
+  return post('/api/auth/login', credentials)
 }

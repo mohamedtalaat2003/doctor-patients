@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import LoginPage from './pages/LoginPage.jsx'
+import PatientsPage from './pages/PatientsPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 
 function App() {
@@ -12,7 +13,8 @@ function App() {
       <Routes>
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="*" element={<Navigate to="/register" replace />} />
+        <Route path="/patients" element={<PatientsPage />} />
+        <Route path="*" element={<Navigate to="/patients" replace />} />
       </Routes>
     </>
   )
