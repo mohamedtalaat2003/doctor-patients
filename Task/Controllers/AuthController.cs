@@ -9,10 +9,12 @@ namespace Task.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IRegisterService _registerService;
+        private readonly ILoginService _loginService;
 
-        public AuthController(IRegisterService registerService)
+        public AuthController(IRegisterService registerService, ILoginService loginService)
         {
             _registerService = registerService;
+            _loginService = loginService;
         }
 
         [HttpPost("register")]
@@ -25,6 +27,20 @@ namespace Task.Controllers
 
             if (!response.Succeeded)
                 return BadRequest(response);
+
+            return Ok(response);
+        }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] RequestLoginDto model)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var response = await _loginService.Login(model);
+
+            if (response is null)
+                return Unauthorized(new { message = "Invalid email or password" });
 
             return Ok(response);
         }

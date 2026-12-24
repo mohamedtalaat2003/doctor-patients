@@ -1,9 +1,9 @@
-﻿using Task.DTOs;
+using Task.DTOs;
 
 namespace Task.Interfaces
 {
     public interface ILoginService
     {
-       ResposeLoginDto Login(RequestLoginDto requestLoginDto);
+        Task<ResposeLoginDto?> Login(RequestLoginDto requestLoginDto);
     }
 }
