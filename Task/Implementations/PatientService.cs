@@ -94,5 +94,19 @@ namespace Task.Implementations
                 ImagesUrl = patient.ImagesUrl
             };
         }
+
+        public async Task<bool> DeletePatient(int doctorId, int patientId)
+        {
+            var patient = await _db.Patients
+                .SingleOrDefaultAsync(p => p.Id == patientId && p.DoctorId == doctorId);
+
+            if (patient is null)
+                return false;
+
+            _db.Patients.Remove(patient);
+            await _db.SaveChangesAsync();
+
+            return true;
+        }
     }
 }

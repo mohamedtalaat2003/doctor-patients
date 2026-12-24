@@ -61,5 +61,19 @@ namespace Task.Controllers
 
             return Ok(response);
         }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeletePatient(int id)
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var doctorId))
+                return Unauthorized();
+
+            var isDeleted = await _patientService.DeletePatient(doctorId, id);
+
+            if (!isDeleted)
+                return NotFound(new { message = "Patient not found" });
+
+            return Ok(new { message = "Patient deleted" });
+        }
     }
 }
