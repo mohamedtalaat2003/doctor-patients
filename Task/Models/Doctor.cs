@@ -14,4 +14,6 @@ public partial class Doctor
     public string? Password { get; set; }
 
     public DateOnly? CreatedAt { get; set; }
+
+    public virtual ICollection<Patient> Patients { get; set; } = new List<Patient>();
 }

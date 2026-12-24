@@ -14,4 +14,8 @@ public partial class Patient
     public string? Description { get; set; }
 
     public string? ImagesUrl { get; set; }
+
+    public int? DoctorId { get; set; }
+
+    public virtual Doctor? Doctor { get; set; }
 }
