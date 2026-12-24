@@ -17,7 +17,6 @@ namespace Task.DTOs
 
         public string? Description { get; set; }
 
-        [MaxLength(256, ErrorMessage = "Image URL must be 256 characters or less.")]
-        public string? ImagesUrl { get; set; }
+        public IFormFile? Image { get; set; }
     }
 }

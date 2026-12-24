@@ -68,6 +68,7 @@ builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IPatientService, PatientService>();
+builder.Services.AddScoped<IImageService, ImageService>();
 
 var app = builder.Build();
 

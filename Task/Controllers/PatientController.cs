@@ -12,17 +12,22 @@ namespace Task.Controllers
     public class PatientController : ControllerBase
     {
         private readonly IPatientService _patientService;
+        private readonly IImageService _imageService;
 
-        public PatientController(IPatientService patientService)
+        public PatientController(IPatientService patientService, IImageService imageService)
         {
             _patientService = patientService;
+            _imageService = imageService;
         }
 
         [HttpPost]
-        public async Task<IActionResult> AddPatient([FromBody] RequestPatientDto model)
+        public async Task<IActionResult> AddPatient([FromForm] RequestPatientDto model)
         {
             if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var doctorId))
                 return Unauthorized();
+
+            if (model.Image is not null && !_imageService.IsValidImage(model.Image))
+                return BadRequest(new { message = "Only jpg, jpeg, png, gif and webp images are allowed." });
 
             var response = await _patientService.AddPatient(doctorId, model);
 
