@@ -1,0 +1,129 @@
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import '@fontsource-variable/outfit';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+
+:root {
+  --background: #ffffff;
+  --muted: #f4f6fb;
+  --highlight: #eaf1ff;
+  --heading: #0f1838;
+  --text: #2d3554;
+  --text-muted: #4b5370;
+  --primary: #0b5ce6;
+  --primary-hover: #0a47c4;
+  --border: #dce3ef;
+  --input-border: #8f9ab3;
+  --error: #b42318;
+  --radius: 8px;
+  --font-text: 'Atkinson Hyperlegible Next Variable', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  --font-brand: 'Outfit Variable', var(--font-text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--heading);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+p {
+  margin: 0;
+}
+
+.header {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+}
+
+.brand {
+  color: var(--heading);
+  font-family: var(--font-brand);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.page {
+  display: grid;
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.card {
+  display: grid;
+  gap: 16px;
+  max-width: 440px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--heading);
+  font: inherit;
+}
+
+.button {
+  padding: 10px 20px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--primary-hover);
+}
+
+.button:focus-visible,
+.field input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 50%, transparent);
+  outline-offset: 1px;
+}
+
+.error {
+  color: var(--error);
+}
